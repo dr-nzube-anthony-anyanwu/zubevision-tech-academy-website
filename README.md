@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZubeVision Tech Academy Frontend
 
-## Getting Started
+This is the Next.js frontend for the ZubeVision Tech Academy website.
 
-First, run the development server:
+The site is built as a multi-page academy website with a horizontal navigation menu, branded logo placement, program pages, project highlights, FAQ, contact page, and chatbot widget integration.
+
+## Run Locally
+
+Install dependencies if needed:
+
+```bash
+npm install
+```
+
+Start the frontend:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3006
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The frontend intentionally runs on port `3006` because port `3000` is used by another project.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Starts the local development server on `http://localhost:3006`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+Builds the production version and checks that all routes compile.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Starts the production server on port `3006` after a successful build.
+
+## Pages
+
+- `/` - Home
+- `/about` - About us
+- `/courses` - Courses
+- `/projects` - Projects
+- `/faq` - FAQ
+- `/contact` - Contact / WhatsApp guidance
+
+## Chatbot Widget
+
+The chatbot widget is loaded globally in `app/layout.tsx`:
+
+```tsx
+<Script
+  src="http://localhost:3003/chat-widget.js"
+  data-client-id="zubevision"
+  data-widget-url="http://localhost:3003/widget"
+  data-color="#0f172a"
+  strategy="afterInteractive"
+/>
+```
+
+The widget service should be running on port `3003`.
+
+For online deployment, set these environment variables in Vercel, Netlify, or your chosen host:
+
+```text
+NEXT_PUBLIC_CHAT_WIDGET_SRC=https://your-chatbot-domain.com/chat-widget.js
+NEXT_PUBLIC_CHAT_WIDGET_URL=https://your-chatbot-domain.com/widget
+NEXT_PUBLIC_CHAT_CLIENT_ID=zubevision
+NEXT_PUBLIC_CHAT_WIDGET_COLOR=#0f172a
+NEXT_PUBLIC_WHATSAPP_NUMBER=234XXXXXXXXXX
+```
+
+If the chatbot is not deployed publicly yet, the local defaults still work during development.
+
+## Troubleshooting
+
+If Next.js reports a stale `Module not found` error for a component that exists, stop the dev server and clear the cache:
+
+```powershell
+Ctrl + C
+Remove-Item -Recurse -Force .next
+npm run dev
+```
+
+If port `3006` is already in use, stop the existing process before running the frontend from your terminal.
+
+## Implementation Notes
+
+See `IMPLEMENTATION.md` for the full implementation history, design decisions, fixes, and file structure.
